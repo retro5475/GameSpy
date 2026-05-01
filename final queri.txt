@@ -1,0 +1,270 @@
+final\\queryid\1.1',0
+
+
+int __cdecl sub_B61910(int a1, int a2)
+
+{
+
+  int result; // eax
+
+
+  *(_DWORD *)(a2 + 2048) = 1;
+
+  *(_BYTE *)a2 = 92;
+
+  sub_B61960(a1, a2, 0);
+
+  sub_B61960(a1, a2, 1);
+
+  sub_B61960(a1, a2, 2);
+
+  sub_B60E90(a2, aFinalQueryid11);
+
+  result = *(_DWORD *)(a2 + 2048) - 1;
+
+  *(_DWORD *)(a2 + 2048) = result;
+
+  return result;
+
+}
+
+
+int __cdecl sub_B61960(int a1, int a2, int a3)
+
+{
+
+  int v3; // edi
+
+  int result; // eax
+
+  char *v5; // ebx
+
+  int v6; // edi
+
+  int i; // edi
+
+  int v8; // [esp+8h] [ebp-190h]
+
+  int v9; // [esp+Ch] [ebp-18Ch]
+
+  int v10; // [esp+10h] [ebp-188h]
+
+  char v11[256]; // [esp+14h] [ebp-184h]
+
+  int v12; // [esp+114h] [ebp-84h]
+
+  char v13; // [esp+118h] [ebp-80h]
+
+
+  v3 = a3;
+
+  v12 = 0;
+
+  if ( a3 == 1 || a3 == 2 )
+
+    v9 = (*(int (__cdecl **)(int, _DWORD))(a1 + 152))(a3, *(_DWORD *)(a1 + 260));
+
+  else
+
+    v9 = 1;
+
+  (*(void (__cdecl **)(int, char *, _DWORD))(a1 + 148))(a3, v11, *(_DWORD *)(a1 + 260));
+
+  result = 0;
+
+  v8 = 0;
+
+  if ( v12 > 0 )
+
+  {
+
+    while ( 1 )
+
+    {
+
+      v5 = (char *)*((_DWORD *)&off_D62154 + (unsigned __int8)v11[result]);
+
+      if ( !v5 )
+
+        v5 = aUnknown_1;
+
+      if ( v3 )
+
+      {
+
+        for ( i = 0; i < v9; *(_BYTE *)(*(_DWORD *)(a2 + 2048) + a2 - 1) = 92 )
+
+        {
+
+          sprintf(&v13, aSD_0, v5, i);
+
+          sub_B60E90(a2, &v13);
+
+          *(_BYTE *)(*(_DWORD *)(a2 + 2048) + a2 - 1) = 92;
+
+          v10 = *(_DWORD *)(a2 + 2048);
+
+          if ( a3 == 1 )
+
+          {
+
+            (*(void (__cdecl **)(_DWORD, int, int, _DWORD))(a1 + 140))(
+
+              (unsigned __int8)v11[v8],
+
+              i,
+
+              a2,
+
+              *(_DWORD *)(a1 + 260));
+
+          }
+
+          else if ( a3 == 2 )
+
+          {
+
+            (*(void (__cdecl **)(_DWORD, int, int, _DWORD))(a1 + 144))(
+
+              (unsigned __int8)v11[v8],
+
+              i,
+
+              a2,
+
+              *(_DWORD *)(a1 + 260));
+
+          }
+
+          if ( v10 == *(_DWORD *)(a2 + 2048) )
+
+            sub_B60E90(a2, &byte_D62A38);
+
+          ++i;
+
+        }
+
+      }
+
+      else
+
+      {
+
+        sub_B60E90(a2, v5);
+
+        *(_BYTE *)(*(_DWORD *)(a2 + 2048) + a2 - 1) = 92;
+
+        v6 = *(_DWORD *)(a2 + 2048);
+
+        (*(void (__cdecl **)(_DWORD, int, _DWORD))(a1 + 136))((unsigned __int8)v11[v8], a2, *(_DWORD *)(a1 + 260));
+
+        if ( v6 == *(_DWORD *)(a2 + 2048) )
+
+          sub_B60E90(a2, &byte_D62A38);
+
+        *(_BYTE *)(*(_DWORD *)(a2 + 2048) + a2 - 1) = 92;
+
+      }
+
+      result = v8++ + 1;
+
+      if ( v8 >= v12 )
+
+        break;
+
+      v3 = a3;
+
+    }
+
+  }
+
+  return result;
+
+}
+
+
+int __cdecl sub_B60E90(int a1, const char *a2)
+
+{
+
+  int result; // eax
+
+  int v3; // ebx
+
+  signed int v4; // edx
+
+  int v5; // ecx
+
+
+  v4 = strlen(a2) + 1;
+
+  result = a1;
+
+  v3 = *(_DWORD *)(a1 + 2048);
+
+  if ( v4 > 2048 - v3 )
+
+    v4 = 2048 - v3;
+
+  if ( v4 )
+
+  {
+
+    qmemcpy((void *)(a1 + *(_DWORD *)(a1 + 2048)), a2, v4);
+
+    v5 = v4 + *(_DWORD *)(a1 + 2048);
+
+    *(_DWORD *)(a1 + 2048) = v5;
+
+    *(_BYTE *)(v5 + a1 - 1) = 0;
+
+  }
+
+  return result;
+
+}
+
+
+int __cdecl sub_B60E90(int a1, const char *a2)
+
+{
+
+  int result; // eax
+
+  int v3; // ebx
+
+  signed int v4; // edx
+
+  int v5; // ecx
+
+
+  v4 = strlen(a2) + 1;
+
+  result = a1;
+
+  v3 = *(_DWORD *)(a1 + 2048);
+
+  if ( v4 > 2048 - v3 )
+
+    v4 = 2048 - v3;
+
+  if ( v4 )
+
+  {
+
+    qmemcpy((void *)(a1 + *(_DWORD *)(a1 + 2048)), a2, v4);
+
+    v5 = v4 + *(_DWORD *)(a1 + 2048);
+
+    *(_DWORD *)(a1 + 2048) = v5;
+
+    *(_BYTE *)(v5 + a1 - 1) = 0;
+
+  }
+
+  return result;
+
+}
+
+
+

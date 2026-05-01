@@ -1,0 +1,1037 @@
+int __cdecl sub_B6B900(int a1, int a2, int a3, int a4, int a5, int a6, int a7, size_t a8)
+{
+  void *v8; // eax
+  size_t v9; // esi
+  void *v10; // eax
+  _DWORD *v12; // esi
+  int v13; // eax
+  int v14; // eax
+  int v15; // eax
+  int v16; // eax
+  int v17; // ebx
+  int v18; // eax
+  int v19; // eax
+  int v20; // eax
+  int v21; // eax
+  int v22; // eax
+  int v23; // eax
+  int v24; // eax
+  int v25; // eax
+  int v26; // ebx
+  int v27; // eax
+  int v28; // eax
+  int v29; // eax
+  int v30; // ebx
+  int v31; // eax
+  void *v32; // eax
+  const void *v33; // esi
+  int v34; // eax
+  int v35; // eax
+  void *v36; // eax
+  int i; // edi
+  int j; // edi
+  void *v39; // eax
+  void *v40; // eax
+  int k; // edi
+  int v42; // ecx
+  int v43; // eax
+  int v44; // edi
+  void *v45; // eax
+  unsigned int v46; // ecx
+  const void *v47; // esi
+  int l; // edi
+  int v49; // ebx
+  int v50; // eax
+  int v51; // ebx
+  int v52; // eax
+  int v53; // eax
+  _DWORD *v54; // edi
+  int v55; // eax
+  int v56; // eax
+  int v57; // esi
+  void *v58; // eax
+  int m; // esi
+  int v60; // ecx
+  int n; // esi
+  void *v62; // edx
+  LPVOID v63; // edi
+  int v64; // eax
+  int v65; // eax
+  int v66; // eax
+  int v67; // eax
+  void *v68; // eax
+  int v69; // esi
+  int ii; // esi
+  int v71; // eax
+  int v72; // eax
+  int v73; // ebx
+  int v74; // eax
+  int v75; // eax
+  int v76; // eax
+  int v77; // ebx
+  int v78; // eax
+  int v79; // ebx
+  LPVOID v80; // edi
+  int v81; // eax
+  void *v82; // eax
+  int v83; // esi
+  int v84; // edx
+  int jj; // esi
+  int v86; // eax
+  int v87; // eax
+  int v88; // eax
+  int v89; // esi
+  void *v90; // eax
+  int kk; // esi
+  int v92; // ecx
+  int ll; // esi
+  int v94; // eax
+  int v95; // eax
+  int v96; // eax
+  int v97; // ebx
+  int v98; // eax
+  void *v99; // eax
+  int mm; // edi
+  int v101; // ecx
+  int nn; // edi
+  void *v103; // edx
+  void *v104; // eax
+  int v105; // edi
+  int i1; // edi
+  int v107; // eax
+  int v108; // eax
+  void *v109; // eax
+  int i2; // edi
+  int i3; // edi
+  void *v112; // eax
+  int v113; // edi
+  int v114; // ecx
+  int i4; // edi
+  int v116; // ebx
+  int v117; // [esp+10h] [ebp-18h]
+  int v118; // [esp+14h] [ebp-14h]
+  LPVOID lpMem; // [esp+18h] [ebp-10h]
+  int v120; // [esp+1Ch] [ebp-Ch]
+  int v121; // [esp+20h] [ebp-8h]
+  LPVOID v122; // [esp+24h] [ebp-4h]
+
+  memset(&v117, 0, 0x18u);
+  v117 = a2;
+  v118 = a3;
+  v8 = malloc(a8);
+  lpMem = v8;
+  if ( !v8 )
+    return 0;
+  qmemcpy(v8, (const void *)a4, a8);
+  v120 = a5;
+  v121 = a6;
+  if ( a7 )
+  {
+    v9 = strlen((const char *)a7) + 1;
+    v10 = malloc(v9);
+    v122 = v10;
+    if ( !v10 )
+    {
+      sub_B14B3C(lpMem);
+      return 0;
+    }
+    qmemcpy(v10, (const void *)a7, v9);
+  }
+  else
+  {
+    v122 = 0;
+  }
+  switch ( v117 )
+  {
+    case 0:
+    case 12:
+      v12 = lpMem;
+      if ( !*(_DWORD *)a4 )
+        goto LABEL_58;
+      v13 = sub_90D160(*(_DWORD *)a4);
+      *v12 = v13;
+      goto LABEL_285;
+    case 1:
+      v12 = lpMem;
+      if ( !*(_DWORD *)a4 )
+        goto LABEL_58;
+      v14 = sub_90D160(*(_DWORD *)a4);
+      *v12 = v14;
+      goto LABEL_12;
+    case 2:
+      v12 = lpMem;
+      if ( !*(_DWORD *)a4 )
+        goto LABEL_283;
+      v15 = sub_90D160(*(_DWORD *)a4);
+      *v12 = v15;
+      if ( v15 )
+        goto LABEL_283;
+      sub_B14B3C(v12);
+      sub_B14B3C(v122);
+      return 0;
+    case 3:
+      v12 = lpMem;
+      if ( !*(_DWORD *)a4 )
+        goto LABEL_21;
+      v16 = sub_90D160(*(_DWORD *)a4);
+      *v12 = v16;
+      if ( v16 )
+        goto LABEL_21;
+      sub_B14B3C(v12);
+      sub_B14B3C(v122);
+      return 0;
+    case 4:
+      v19 = *(_DWORD *)a4;
+      v12 = lpMem;
+      if ( *(_DWORD *)a4 )
+        goto LABEL_27;
+      goto LABEL_28;
+    case 5:
+      v19 = *(_DWORD *)a4;
+      v12 = lpMem;
+      if ( !*(_DWORD *)a4 )
+        goto LABEL_28;
+LABEL_27:
+      v20 = sub_90D160(v19);
+      *v12 = v20;
+      if ( !v20 )
+        goto LABEL_286;
+LABEL_28:
+      if ( !*(_DWORD *)(a4 + 4) )
+        goto LABEL_94;
+      v21 = sub_90D160(*(_DWORD *)(a4 + 4));
+      v12[1] = v21;
+      if ( v21 )
+        goto LABEL_94;
+      sub_B14B3C(v12);
+      sub_B14B3C(v122);
+      return 0;
+    case 6:
+      v22 = *(_DWORD *)a4;
+      v12 = lpMem;
+      if ( *(_DWORD *)a4 )
+        goto LABEL_49;
+      goto LABEL_50;
+    case 7:
+      v12 = lpMem;
+      if ( *(_DWORD *)a4 )
+      {
+        v23 = sub_90D160(*(_DWORD *)a4);
+        *v12 = v23;
+        if ( !v23 )
+          goto LABEL_24;
+      }
+      if ( *(_DWORD *)(a4 + 4) )
+      {
+        v24 = sub_90D160(*(_DWORD *)(a4 + 4));
+        v12[1] = v24;
+        if ( !v24 )
+          goto LABEL_286;
+      }
+      if ( *(_DWORD *)(a4 + 12) )
+      {
+        v25 = sub_90D160(*(_DWORD *)(a4 + 12));
+        v12[3] = v25;
+        if ( !v25 )
+          goto LABEL_13;
+      }
+      v26 = *(_DWORD *)(a4 + 16);
+      if ( !v26 )
+        goto LABEL_58;
+      v18 = sub_90D160(v26);
+      v12[4] = v18;
+      goto LABEL_23;
+    case 8:
+      v12 = lpMem;
+      if ( *(_DWORD *)a4 )
+      {
+        v27 = sub_90D160(*(_DWORD *)a4);
+        *v12 = v27;
+        if ( !v27 )
+          goto LABEL_286;
+      }
+      if ( *(_DWORD *)(a4 + 4) )
+      {
+        v28 = sub_90D160(*(_DWORD *)(a4 + 4));
+        v12[1] = v28;
+        if ( !v28 )
+          goto LABEL_13;
+      }
+      goto LABEL_94;
+    case 9:
+      v22 = *(_DWORD *)a4;
+      v12 = lpMem;
+      if ( !*(_DWORD *)a4 )
+        goto LABEL_50;
+LABEL_49:
+      v29 = sub_90D160(v22);
+      *v12 = v29;
+      if ( !v29 )
+        goto LABEL_286;
+LABEL_50:
+      v30 = *(_DWORD *)(a4 + 4);
+      if ( !v30 )
+        goto LABEL_58;
+      v14 = sub_90D160(v30);
+      v12[1] = v14;
+      goto LABEL_12;
+    case 10:
+      v12 = lpMem;
+      if ( *(_DWORD *)a4 )
+      {
+        v31 = sub_90D160(*(_DWORD *)a4);
+        *v12 = v31;
+        if ( !v31 )
+          goto LABEL_24;
+      }
+      if ( !*(_DWORD *)(a4 + 4) )
+        goto LABEL_58;
+      v32 = malloc(0x1Cu);
+      v12[1] = v32;
+      if ( !v32 )
+        goto LABEL_286;
+      v33 = *(const void **)(a4 + 4);
+      goto LABEL_57;
+    case 11:
+      v12 = lpMem;
+      if ( *(_DWORD *)a4 )
+      {
+        v34 = sub_90D160(*(_DWORD *)a4);
+        *v12 = v34;
+        if ( !v34 )
+          goto LABEL_13;
+      }
+LABEL_21:
+      v17 = *(_DWORD *)(a4 + 4);
+      if ( !v17 )
+        goto LABEL_58;
+      v18 = sub_90D160(v17);
+      v12[1] = v18;
+      goto LABEL_23;
+    case 14:
+      v12 = lpMem;
+      if ( *(_DWORD *)(a4 + 8) )
+      {
+        v35 = sub_90D160(*(_DWORD *)(a4 + 8));
+        v12[2] = v35;
+        if ( !v35 )
+          goto LABEL_13;
+      }
+      goto LABEL_218;
+    case 15:
+      v12 = lpMem;
+      if ( *(_DWORD *)(a4 + 8) )
+      {
+        v36 = malloc(4 * *(_DWORD *)(a4 + 4));
+        v12[2] = v36;
+        if ( !v36 )
+        {
+LABEL_13:
+          sub_B14B3C(v12);
+          goto LABEL_14;
+        }
+        for ( i = 0; i < *(_DWORD *)(a4 + 4); ++i )
+        {
+          if ( *(_DWORD *)(*(_DWORD *)(a4 + 8) + 4 * i) )
+          {
+            *(_DWORD *)(v12[2] + 4 * i) = sub_90D160(*(_DWORD *)(*(_DWORD *)(a4 + 8) + 4 * i));
+            if ( !*(_DWORD *)(v12[2] + 4 * i) )
+            {
+              for ( j = i - 1; j >= 0; --j )
+                sub_B14B3C(*(LPVOID *)(v12[2] + 4 * j));
+              v39 = (void *)v12[2];
+              goto LABEL_248;
+            }
+          }
+          else
+          {
+            *(_DWORD *)(v12[2] + 4 * i) = 0;
+          }
+        }
+      }
+      else
+      {
+        *((_DWORD *)lpMem + 2) = 0;
+      }
+      if ( *(_DWORD *)(a4 + 12) )
+      {
+        v40 = malloc(4 * *(_DWORD *)(a4 + 4));
+        v12[3] = v40;
+        if ( !v40 )
+        {
+LABEL_24:
+          sub_B14B3C(v12);
+          goto LABEL_25;
+        }
+        for ( k = 0; k < *(_DWORD *)(a4 + 4); ++k )
+        {
+          v42 = *(_DWORD *)(a4 + 12);
+          if ( *(_DWORD *)(v42 + 4 * k) )
+          {
+            *(_DWORD *)(v12[3] + 4 * k) = sub_90D160(*(_DWORD *)(v42 + 4 * k));
+            if ( !*(_DWORD *)(v12[3] + 4 * k) )
+            {
+              for ( l = k - 1; l >= 0; --l )
+                sub_B14B3C(*(LPVOID *)(v12[3] + 4 * l));
+              sub_B14B3C((LPVOID)v12[3]);
+              sub_B14B3C(v12);
+              goto LABEL_210;
+            }
+          }
+          else
+          {
+            *(_DWORD *)(v12[3] + 4 * k) = 0;
+          }
+        }
+      }
+      else
+      {
+        v12[3] = 0;
+      }
+      v43 = *(_DWORD *)(a4 + 4);
+      if ( v43 <= 0 )
+        goto LABEL_58;
+      v44 = 4 * v43;
+      v45 = malloc(4 * v43);
+      v12[4] = v45;
+      if ( v45 )
+      {
+        v46 = v44;
+        goto LABEL_88;
+      }
+LABEL_286:
+      sub_B14B3C(v12);
+      goto LABEL_287;
+    case 16:
+      v12 = lpMem;
+      goto LABEL_94;
+    case 17:
+      v12 = lpMem;
+      if ( *(_DWORD *)(a4 + 4) )
+      {
+        v50 = sub_90D160(*(_DWORD *)(a4 + 4));
+        v12[1] = v50;
+        if ( !v50 )
+          goto LABEL_286;
+      }
+      v51 = *(_DWORD *)(a4 + 8);
+      if ( !v51 )
+        goto LABEL_58;
+      v14 = sub_90D160(v51);
+      v12[2] = v14;
+      goto LABEL_12;
+    case 18:
+      v12 = lpMem;
+      if ( *(_DWORD *)(a4 + 4) )
+      {
+        v52 = sub_90D160(*(_DWORD *)(a4 + 4));
+        v12[1] = v52;
+        if ( !v52 )
+          goto LABEL_24;
+      }
+      if ( !*(_DWORD *)(a4 + 8) )
+        goto LABEL_58;
+      v32 = malloc(0x1Cu);
+      v12[2] = v32;
+      if ( !v32 )
+        goto LABEL_286;
+      v33 = *(const void **)(a4 + 8);
+LABEL_57:
+      qmemcpy(v32, v33, 0x1Cu);
+      goto LABEL_58;
+    case 19:
+      v12 = lpMem;
+      if ( *(_DWORD *)(a4 + 4) )
+      {
+        v53 = sub_90D160(*(_DWORD *)(a4 + 4));
+        v12[1] = v53;
+        if ( !v53 )
+          goto LABEL_13;
+      }
+      goto LABEL_218;
+    case 20:
+      v54 = lpMem;
+      if ( *(_DWORD *)(a4 + 4) )
+      {
+        v55 = sub_90D160(*(_DWORD *)(a4 + 4));
+        v54[1] = v55;
+        if ( !v55 )
+        {
+          sub_B14B3C(v54);
+          goto LABEL_287;
+        }
+      }
+      if ( *(_DWORD *)(a4 + 12) )
+      {
+        v58 = malloc(4 * *(_DWORD *)(a4 + 8));
+        v54[3] = v58;
+        if ( !v58 )
+        {
+          sub_B14B3C(v54);
+          goto LABEL_25;
+        }
+        for ( m = 0; m < *(_DWORD *)(a4 + 8); ++m )
+        {
+          v60 = *(_DWORD *)(a4 + 12);
+          if ( *(_DWORD *)(v60 + 4 * m) )
+          {
+            *(_DWORD *)(v54[3] + 4 * m) = sub_90D160(*(_DWORD *)(v60 + 4 * m));
+            if ( !*(_DWORD *)(v54[3] + 4 * m) )
+            {
+              for ( n = m - 1; n >= 0; --n )
+                sub_B14B3C(*(LPVOID *)(v54[3] + 4 * n));
+              v62 = (void *)v54[3];
+              goto LABEL_209;
+            }
+          }
+          else
+          {
+            *(_DWORD *)(v54[3] + 4 * m) = 0;
+          }
+        }
+      }
+      else
+      {
+        v54[3] = 0;
+      }
+      v56 = *(_DWORD *)(a4 + 8);
+      if ( v56 <= 0 )
+        goto LABEL_58;
+      v57 = 4 * v56;
+      v45 = malloc(4 * v56);
+      v54[4] = v45;
+      if ( !v45 )
+      {
+        sub_B14B3C(v54);
+        goto LABEL_287;
+      }
+      v46 = v57;
+LABEL_88:
+      v47 = *(const void **)(a4 + 16);
+      goto LABEL_89;
+    case 21:
+      v63 = lpMem;
+      if ( *(_DWORD *)(a4 + 4) )
+      {
+        v64 = sub_90D160(*(_DWORD *)(a4 + 4));
+        *((_DWORD *)v63 + 1) = v64;
+        if ( !v64 )
+        {
+          sub_B14B3C(v63);
+          goto LABEL_25;
+        }
+      }
+      if ( *(_DWORD *)(a4 + 8) )
+      {
+        v65 = sub_90D160(*(_DWORD *)(a4 + 8));
+        *((_DWORD *)v63 + 2) = v65;
+        if ( !v65 )
+        {
+          sub_B14B3C(v63);
+          goto LABEL_287;
+        }
+      }
+      if ( *(_DWORD *)(a4 + 12) )
+      {
+        v66 = sub_90D160(*(_DWORD *)(a4 + 12));
+        *((_DWORD *)v63 + 3) = v66;
+        if ( !v66 )
+        {
+          sub_B14B3C(v63);
+          goto LABEL_14;
+        }
+      }
+      if ( *(_DWORD *)(a4 + 16) )
+      {
+        v67 = sub_90D160(*(_DWORD *)(a4 + 16));
+        *((_DWORD *)v63 + 4) = v67;
+        if ( !v67 )
+        {
+          sub_B14B3C(v63);
+          goto LABEL_25;
+        }
+      }
+      if ( !*(_DWORD *)(a4 + 24) )
+      {
+        *((_DWORD *)v63 + 6) = 0;
+        goto LABEL_58;
+      }
+      v68 = malloc(4 * *(_DWORD *)(a4 + 20));
+      *((_DWORD *)v63 + 6) = v68;
+      if ( !v68 )
+      {
+        sub_B14B3C(v63);
+        goto LABEL_14;
+      }
+      v69 = 0;
+      if ( *(_DWORD *)(a4 + 20) <= 0 )
+        goto LABEL_58;
+      while ( 2 )
+      {
+        if ( *(_DWORD *)(*(_DWORD *)(a4 + 24) + 4 * v69) )
+        {
+          *(_DWORD *)(*((_DWORD *)v63 + 6) + 4 * v69) = sub_90D160(*(_DWORD *)(*(_DWORD *)(a4 + 24) + 4 * v69));
+          if ( !*(_DWORD *)(*((_DWORD *)v63 + 6) + 4 * v69) )
+          {
+            for ( ii = v69 - 1; ii >= 0; --ii )
+              sub_B14B3C(*(LPVOID *)(*((_DWORD *)v63 + 6) + 4 * ii));
+            sub_B14B3C(*((LPVOID *)v63 + 6));
+            sub_B14B3C(v63);
+            sub_B14B3C(v122);
+            return 0;
+          }
+        }
+        else
+        {
+          *(_DWORD *)(*((_DWORD *)v63 + 6) + 4 * v69) = 0;
+        }
+        if ( ++v69 >= *(_DWORD *)(a4 + 20) )
+          goto LABEL_58;
+        continue;
+      }
+    case 22:
+      v12 = lpMem;
+      if ( *(_DWORD *)(a4 + 4) )
+      {
+        v71 = sub_90D160(*(_DWORD *)(a4 + 4));
+        v12[1] = v71;
+        if ( !v71 )
+          goto LABEL_13;
+      }
+      if ( *(_DWORD *)(a4 + 8) )
+      {
+        v72 = sub_90D160(*(_DWORD *)(a4 + 8));
+        v12[2] = v72;
+        if ( !v72 )
+          goto LABEL_24;
+      }
+      v73 = *(_DWORD *)(a4 + 12);
+      if ( !v73 )
+        goto LABEL_58;
+      v13 = sub_90D160(v73);
+      v12[3] = v13;
+      goto LABEL_285;
+    case 23:
+      v12 = lpMem;
+      if ( *(_DWORD *)(a4 + 4) )
+      {
+        v74 = sub_90D160(*(_DWORD *)(a4 + 4));
+        v12[1] = v74;
+        if ( !v74 )
+          goto LABEL_13;
+      }
+      if ( *(_DWORD *)(a4 + 8) )
+      {
+        v75 = sub_90D160(*(_DWORD *)(a4 + 8));
+        v12[2] = v75;
+        if ( !v75 )
+          goto LABEL_24;
+      }
+      if ( *(_DWORD *)(a4 + 12) )
+      {
+        v76 = sub_90D160(*(_DWORD *)(a4 + 12));
+        v12[3] = v76;
+        if ( !v76 )
+          goto LABEL_286;
+      }
+      v77 = *(_DWORD *)(a4 + 16);
+      if ( v77 )
+      {
+        v14 = sub_90D160(v77);
+        v12[4] = v14;
+LABEL_12:
+        if ( !v14 )
+          goto LABEL_13;
+      }
+      goto LABEL_58;
+    case 24:
+      v12 = lpMem;
+      if ( *(_DWORD *)(a4 + 4) )
+      {
+        v78 = sub_90D160(*(_DWORD *)(a4 + 4));
+        v12[1] = v78;
+        if ( !v78 )
+          goto LABEL_24;
+      }
+      v79 = *(_DWORD *)(a4 + 8);
+      if ( !v79 )
+        goto LABEL_58;
+      v13 = sub_90D160(v79);
+      v12[2] = v13;
+      goto LABEL_285;
+    case 25:
+      v80 = lpMem;
+      if ( *(_DWORD *)(a4 + 4) )
+      {
+        v81 = sub_90D160(*(_DWORD *)(a4 + 4));
+        *((_DWORD *)v80 + 1) = v81;
+        if ( !v81 )
+        {
+          sub_B14B3C(v80);
+LABEL_14:
+          sub_B14B3C(v122);
+          return 0;
+        }
+      }
+      if ( !*(_DWORD *)(a4 + 12) )
+      {
+        *((_DWORD *)v80 + 3) = 0;
+        goto LABEL_58;
+      }
+      v82 = malloc(4 * *(_DWORD *)(a4 + 8));
+      *((_DWORD *)v80 + 3) = v82;
+      if ( !v82 )
+      {
+        sub_B14B3C(v80);
+        goto LABEL_287;
+      }
+      v83 = 0;
+      if ( *(_DWORD *)(a4 + 8) > 0 )
+      {
+        while ( 1 )
+        {
+          v84 = *(_DWORD *)(a4 + 12);
+          if ( *(_DWORD *)(v84 + 4 * v83) )
+          {
+            *(_DWORD *)(*((_DWORD *)v80 + 3) + 4 * v83) = sub_90D160(*(_DWORD *)(v84 + 4 * v83));
+            if ( !*(_DWORD *)(*((_DWORD *)v80 + 3) + 4 * v83) )
+            {
+              for ( jj = v83 - 1; jj >= 0; --jj )
+                sub_B14B3C(*(LPVOID *)(*((_DWORD *)v80 + 3) + 4 * jj));
+              sub_B14B3C(*((LPVOID *)v80 + 3));
+              sub_B14B3C(v80);
+              goto LABEL_281;
+            }
+          }
+          else
+          {
+            *(_DWORD *)(*((_DWORD *)v80 + 3) + 4 * v83) = 0;
+          }
+          if ( ++v83 >= *(_DWORD *)(a4 + 8) )
+            goto LABEL_58;
+        }
+      }
+      goto LABEL_58;
+    case 26:
+    case 32:
+      v12 = lpMem;
+LABEL_283:
+      v116 = *(_DWORD *)(a4 + 4);
+      if ( v116 )
+      {
+        v13 = sub_90D160(v116);
+        v12[1] = v13;
+LABEL_285:
+        if ( !v13 )
+          goto LABEL_286;
+      }
+      goto LABEL_58;
+    case 27:
+      v12 = lpMem;
+      if ( *(_DWORD *)(a4 + 4) )
+      {
+        v86 = sub_90D160(*(_DWORD *)(a4 + 4));
+        v12[1] = v86;
+        if ( !v86 )
+          goto LABEL_13;
+      }
+LABEL_94:
+      v49 = *(_DWORD *)(a4 + 8);
+      if ( !v49 )
+        goto LABEL_58;
+      v18 = sub_90D160(v49);
+      v12[2] = v18;
+      goto LABEL_23;
+    case 28:
+      v54 = lpMem;
+      if ( *(_DWORD *)a4 )
+      {
+        v87 = sub_90D160(*(_DWORD *)a4);
+        *v54 = v87;
+        if ( !v87 )
+        {
+          sub_B14B3C(v54);
+LABEL_287:
+          sub_B14B3C(v122);
+          return 0;
+        }
+      }
+      if ( *(_DWORD *)(a4 + 8) )
+      {
+        v90 = malloc(4 * *(_DWORD *)(a4 + 4));
+        v54[2] = v90;
+        if ( !v90 )
+        {
+          sub_B14B3C(v54);
+LABEL_25:
+          sub_B14B3C(v122);
+          return 0;
+        }
+        for ( kk = 0; kk < *(_DWORD *)(a4 + 4); ++kk )
+        {
+          v92 = *(_DWORD *)(a4 + 8);
+          if ( *(_DWORD *)(v92 + 4 * kk) )
+          {
+            *(_DWORD *)(v54[2] + 4 * kk) = sub_90D160(*(_DWORD *)(v92 + 4 * kk));
+            if ( !*(_DWORD *)(v54[2] + 4 * kk) )
+            {
+              for ( ll = kk - 1; ll >= 0; --ll )
+                sub_B14B3C(*(LPVOID *)(v54[2] + 4 * ll));
+              v62 = (void *)v54[2];
+LABEL_209:
+              sub_B14B3C(v62);
+              sub_B14B3C(v54);
+LABEL_210:
+              sub_B14B3C(v122);
+              return 0;
+            }
+          }
+          else
+          {
+            *(_DWORD *)(v54[2] + 4 * kk) = 0;
+          }
+        }
+      }
+      else
+      {
+        v54[2] = 0;
+      }
+      v88 = *(_DWORD *)(a4 + 4);
+      if ( v88 <= 0 )
+        goto LABEL_58;
+      v89 = 4 * v88;
+      v45 = malloc(4 * v88);
+      v54[3] = v45;
+      if ( !v45 )
+      {
+        sub_B14B3C(v54);
+        goto LABEL_287;
+      }
+      v46 = v89;
+      v47 = *(const void **)(a4 + 12);
+LABEL_89:
+      qmemcpy(v45, v47, v46);
+LABEL_58:
+      sub_B75200(*(_DWORD **)(a1 + 1372), (int)&v117);
+      return 1;
+    case 29:
+      v12 = lpMem;
+      if ( *(_DWORD *)a4 )
+      {
+        v94 = sub_90D160(*(_DWORD *)a4);
+        *v12 = v94;
+        if ( !v94 )
+          goto LABEL_24;
+      }
+      if ( *(_DWORD *)(a4 + 4) )
+      {
+        v95 = sub_90D160(*(_DWORD *)(a4 + 4));
+        v12[1] = v95;
+        if ( !v95 )
+          goto LABEL_286;
+      }
+      if ( *(_DWORD *)(a4 + 8) )
+      {
+        v96 = sub_90D160(*(_DWORD *)(a4 + 8));
+        v12[2] = v96;
+        if ( !v96 )
+          goto LABEL_13;
+      }
+LABEL_218:
+      v97 = *(_DWORD *)(a4 + 12);
+      if ( v97 )
+      {
+        v18 = sub_90D160(v97);
+        v12[3] = v18;
+LABEL_23:
+        if ( !v18 )
+          goto LABEL_24;
+      }
+      goto LABEL_58;
+    case 30:
+      v12 = lpMem;
+      if ( *(_DWORD *)(a4 + 4) )
+      {
+        v98 = sub_90D160(*(_DWORD *)(a4 + 4));
+        v12[1] = v98;
+        if ( !v98 )
+          goto LABEL_286;
+      }
+      if ( *(_DWORD *)(a4 + 12) )
+      {
+        v99 = malloc(4 * *(_DWORD *)(a4 + 8));
+        v12[3] = v99;
+        if ( !v99 )
+        {
+          sub_B14B3C(v12);
+          sub_B14B3C(v122);
+          return 0;
+        }
+        for ( mm = 0; mm < *(_DWORD *)(a4 + 8); ++mm )
+        {
+          v101 = *(_DWORD *)(a4 + 12);
+          if ( *(_DWORD *)(v101 + 4 * mm) )
+          {
+            *(_DWORD *)(v12[3] + 4 * mm) = sub_90D160(*(_DWORD *)(v101 + 4 * mm));
+            if ( !*(_DWORD *)(v12[3] + 4 * mm) )
+            {
+              for ( nn = mm - 1; nn >= 0; --nn )
+                sub_B14B3C(*(LPVOID *)(v12[3] + 4 * nn));
+              v103 = (void *)v12[3];
+              goto LABEL_280;
+            }
+          }
+          else
+          {
+            *(_DWORD *)(v12[3] + 4 * mm) = 0;
+          }
+        }
+      }
+      else
+      {
+        v12[3] = 0;
+      }
+      if ( !*(_DWORD *)(a4 + 16) )
+      {
+        v12[4] = 0;
+        goto LABEL_58;
+      }
+      v104 = malloc(4 * *(_DWORD *)(a4 + 8));
+      v12[4] = v104;
+      if ( !v104 )
+      {
+        sub_B14B3C(v12);
+        sub_B14B3C(v122);
+        return 0;
+      }
+      v105 = 0;
+      if ( *(_DWORD *)(a4 + 8) <= 0 )
+        goto LABEL_58;
+      while ( 2 )
+      {
+        if ( *(_DWORD *)(*(_DWORD *)(a4 + 16) + 4 * v105) )
+        {
+          *(_DWORD *)(v12[4] + 4 * v105) = sub_90D160(*(_DWORD *)(*(_DWORD *)(a4 + 16) + 4 * v105));
+          if ( !*(_DWORD *)(v12[4] + 4 * v105) )
+          {
+            for ( i1 = v105 - 1; i1 >= 0; --i1 )
+              sub_B14B3C(*(LPVOID *)(v12[4] + 4 * i1));
+            v39 = (void *)v12[4];
+LABEL_248:
+            sub_B14B3C(v39);
+            sub_B14B3C(v12);
+            sub_B14B3C(v122);
+            return 0;
+          }
+        }
+        else
+        {
+          *(_DWORD *)(v12[4] + 4 * v105) = 0;
+        }
+        if ( ++v105 >= *(_DWORD *)(a4 + 8) )
+          goto LABEL_58;
+        continue;
+      }
+    case 31:
+      v12 = lpMem;
+      if ( *(_DWORD *)(a4 + 4) )
+      {
+        v107 = sub_90D160(*(_DWORD *)(a4 + 4));
+        v12[1] = v107;
+        if ( !v107 )
+        {
+          sub_B14B3C(v12);
+          sub_B14B3C(v122);
+          return 0;
+        }
+      }
+      if ( *(_DWORD *)(a4 + 8) )
+      {
+        v108 = sub_90D160(*(_DWORD *)(a4 + 8));
+        v12[2] = v108;
+        if ( !v108 )
+          goto LABEL_270;
+      }
+      if ( *(_DWORD *)(a4 + 16) )
+      {
+        v109 = malloc(4 * *(_DWORD *)(a4 + 12));
+        v12[4] = v109;
+        if ( !v109 )
+        {
+          sub_B14B3C(v12);
+          sub_B14B3C(v122);
+          return 0;
+        }
+        for ( i2 = 0; i2 < *(_DWORD *)(a4 + 12); ++i2 )
+        {
+          if ( *(_DWORD *)(*(_DWORD *)(a4 + 16) + 4 * i2) )
+          {
+            *(_DWORD *)(v12[4] + 4 * i2) = sub_90D160(*(_DWORD *)(*(_DWORD *)(a4 + 16) + 4 * i2));
+            if ( !*(_DWORD *)(v12[4] + 4 * i2) )
+            {
+              for ( i3 = i2 - 1; i3 >= 0; --i3 )
+                sub_B14B3C(*(LPVOID *)(v12[4] + 4 * i3));
+              sub_B14B3C((LPVOID)v12[4]);
+              sub_B14B3C(v12);
+              sub_B14B3C(v122);
+              return 0;
+            }
+          }
+          else
+          {
+            *(_DWORD *)(v12[4] + 4 * i2) = 0;
+          }
+        }
+      }
+      else
+      {
+        v12[4] = 0;
+      }
+      if ( !*(_DWORD *)(a4 + 20) )
+      {
+        v12[5] = 0;
+        goto LABEL_58;
+      }
+      v112 = malloc(4 * *(_DWORD *)(a4 + 12));
+      v12[5] = v112;
+      if ( !v112 )
+      {
+LABEL_270:
+        sub_B14B3C(v12);
+        sub_B14B3C(v122);
+        return 0;
+      }
+      v113 = 0;
+      if ( *(_DWORD *)(a4 + 12) <= 0 )
+        goto LABEL_58;
+      while ( 2 )
+      {
+        v114 = *(_DWORD *)(a4 + 20);
+        if ( !*(_DWORD *)(v114 + 4 * v113) )
+        {
+          *(_DWORD *)(v12[5] + 4 * v113) = 0;
+          goto LABEL_275;
+        }
+        *(_DWORD *)(v12[5] + 4 * v113) = sub_90D160(*(_DWORD *)(v114 + 4 * v113));
+        if ( *(_DWORD *)(v12[5] + 4 * v113) )
+        {
+LABEL_275:
+          if ( ++v113 >= *(_DWORD *)(a4 + 12) )
+            goto LABEL_58;
+          continue;
+        }
+        break;
+      }
+      for ( i4 = v113 - 1; i4 >= 0; --i4 )
+        sub_B14B3C(*(LPVOID *)(v12[5] + 4 * i4));
+      v103 = (void *)v12[5];
+LABEL_280:
+      sub_B14B3C(v103);
+      sub_B14B3C(v12);
+LABEL_281:
+      sub_B14B3C(v122);
+      return 0;
+    default:
+      goto LABEL_58;
+  }
+}

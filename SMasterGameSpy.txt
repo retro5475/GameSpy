@@ -1,0 +1,252 @@
+.data:00D61C04 aSMasterGamespy db '%s.master.gamespy.com',0
+
+
+signed int __cdecl sub_B60860(char **a1, int a2, int a3, const char *a4, const char *a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14)
+
+{
+
+  char *v14; // ebx
+
+  char *v15; // eax
+
+  unsigned int v16; // eax
+
+  signed int v17; // esi
+
+  char *v18; // eax
+
+  signed int result; // eax
+
+  char cp; // [esp+Ch] [ebp-40h]
+
+
+  if ( a1 )
+
+  {
+
+    v15 = (char *)malloc(0x108u);
+
+    *a1 = v15;
+
+    v14 = v15;
+
+  }
+
+  else
+
+  {
+
+    v14 = (char *)&unk_D61AF8;
+
+  }
+
+  v16 = GetTickCount();
+
+  srand(v16);
+
+  strcpy(v14 + 4, a4);
+
+  strcpy(v14 + 68, a5);
+
+  *(_DWORD *)v14 = a2;
+
+  *((_DWORD *)v14 + 46) = a3;
+
+  *((_DWORD *)v14 + 65) = a14;
+
+  *((_DWORD *)v14 + 34) = a8;
+
+  *((_DWORD *)v14 + 35) = a9;
+
+  *((_DWORD *)v14 + 36) = a10;
+
+  *((_DWORD *)v14 + 37) = a11;
+
+  *((_DWORD *)v14 + 38) = a12;
+
+  *((_DWORD *)v14 + 42) = 0;
+
+  *((_DWORD *)v14 + 43) = 0;
+
+  *((_DWORD *)v14 + 44) = 1;
+
+  *((_DWORD *)v14 + 39) = a13;
+
+  *((_DWORD *)v14 + 40) = 0;
+
+  *((_DWORD *)v14 + 41) = 0;
+
+  *((_DWORD *)v14 + 53) = 0;
+
+  *((_DWORD *)v14 + 45) = a6;
+
+  *((_DWORD *)v14 + 47) = 0;
+
+  *((_DWORD *)v14 + 48) = a7;
+
+  v17 = 0;
+
+  do
+
+    v14[++v17 + 131] = rand() % 255;
+
+  while ( v17 < 4 );
+
+  memset(v14 + 216, 0xFFu, 0x28u);
+
+  *((_DWORD *)v14 + 64) = 0;
+
+  if ( !dword_DD5D88 )
+
+    sub_B60EF0();
+
+  if ( !a6
+
+    || (byte_DD7740 ? (v18 = &byte_DD7740) : (sprintf(&cp, aSMasterGamespy, a4), v18 = &cp),
+
+        sub_B60F30(v18, 0x6CFCu, (int)(v14 + 196), 0)) )
+
+  {
+
+    result = 0;
+
+  }
+
+  else
+
+  {
+
+    result = 3;
+
+  }
+
+  return result;
+
+}
+
+
+int sub_B60EF0()
+
+{
+
+  int result; // eax
+
+  signed int v1; // ecx
+
+  int *v2; // edx
+
+
+  result = sub_90D3B0();
+
+  if ( result )
+
+  {
+
+    v1 = 0;
+
+    dword_DD5D88 = 0;
+
+    do
+
+    {
+
+      v2 = *(int **)(*(_DWORD *)(result + 12) + 4 * v1);
+
+      if ( !v2 )
+
+        break;
+
+      dword_DD5D74[v1++] = *v2;
+
+      dword_DD5D88 = v1;
+
+    }
+
+    while ( v1 < 5 );
+
+  }
+
+  return result;
+
+}
+
+
+struct hostent *sub_90D3B0()
+
+{
+
+  char name; // [esp+4h] [ebp-100h]
+
+  char v2; // [esp+5h] [ebp-FFh]
+
+  __int16 v3; // [esp+101h] [ebp-3h]
+
+  char v4; // [esp+103h] [ebp-1h]
+
+
+  name = byte_D62A38;
+
+  memset(&v2, 0, 0xFCu);
+
+  v3 = 0;
+
+  v4 = 0;
+
+  gethostname(&name, 256);
+
+  return gethostbyname(&name);
+
+}
+
+
+struct hostent *__cdecl sub_B60F30(char *cp, u_short hostshort, int a3, int a4)
+
+{
+
+  struct hostent *result; // eax
+
+
+  *(_WORD *)a3 = 2;
+
+  *(_WORD *)(a3 + 2) = htons(hostshort);
+
+  if ( cp )
+
+    *(_DWORD *)(a3 + 4) = inet_addr(cp);
+
+  else
+
+    *(_DWORD *)(a3 + 4) = 0;
+
+  if ( *(_DWORD *)(a3 + 4) != -1 || !strcmp(cp, a255255255255) )
+
+  {
+
+    result = (struct hostent *)a3;
+
+  }
+
+  else
+
+  {
+
+    result = gethostbyname(cp);
+
+    if ( !result )
+
+      return result;
+
+    *(_DWORD *)(a3 + 4) = **(_DWORD **)result->h_addr_list;
+
+  }
+
+  if ( a4 )
+
+    *(_DWORD *)a4 = result;
+
+  return (struct hostent *)1;
+
+}
+
+
+ja das is der Master

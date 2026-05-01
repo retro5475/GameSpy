@@ -1,0 +1,2945 @@
+.data:00D62604 aSMsDGamespyCom db '%s.ms%d.gamespy.com',0
+
+.data:00D62604                                         ; DATA XREF: sub_B736C0+51↑o
+
+.data:00D62618 aEchoTest       db '\echo\test',0       ; DATA XREF: .text:00B73A92↑o
+
+.data:00D62623                 align 4
+
+.data:00D62624 unk_D62624      db 0FFh ; ÿ             ; DATA XREF: sub_B74310+91↑o
+
+.data:00D62625                 db 0FFh ; ÿ
+
+.data:00D62626                 db 0FFh ; ÿ
+
+.data:00D62627                 db 0FFh ; ÿ
+
+.data:00D62628                 db    0
+
+.data:00D62629                 db    0
+
+.data:00D6262A                 db    0
+
+.data:00D6262B                 db    0
+
+.data:00D6262C ; char aNfo[]
+
+.data:00D6262C aNfo            db '@@@NFO',0           ; DATA XREF: sub_B756A0+2B↑o
+
+.data:00D6262C                                         ; .text:00B75C0A↑o
+
+.data:00D62633                 align 4
+
+.data:00D62634 ; char asc_D62634[]
+
+.data:00D62634 asc_D62634      db '/ ',0               ; DATA XREF: sub_B757C0:loc_B757D1↑o
+
+.data:00D62637                 align 4
+
+.data:00D62638 ; char aFlags_0[]
+
+.data:00D62638 aFlags_0        db '\$flags$\',0        ; DATA XREF: sub_B75A40+35↑o
+
+.data:00D62642                 align 4
+
+.data:00D62644 aOld            db '/OLD',0             ; DATA XREF: .text:00B75B9B↑o
+
+.data:00D62649                 align 4
+
+.data:00D6264C aGml_0          db '@@@GML',0           ; DATA XREF: .text:00B75B7D↑o
+
+.data:00D62653                 align 4
+
+.data:00D62654 aNfoFlagsRx     db '@@@NFO \$flags$\rX\',0
+
+.data:00D62654                                         ; DATA XREF: sub_B75CD0+BE↑o
+
+.data:00D62668 aKicked         db 'Kicked',0           ; DATA XREF: .text:loc_B75EC7↑o
+
+.data:00D6266F                 align 10h
+
+.data:00D62670 ; SOCKET dword_D62670
+
+.data:00D62670 dword_D62670    dd 0FFFFFFFFh           ; DATA XREF: sub_B76100+D0↑r
+
+.data:00D62670                                         ; sub_B76100+E0↑w ...
+
+.data:00D62674 dword_D62674    dd 6174735Ch            ; DATA XREF: sub_B76D60:loc_B76E2B↑r
+
+.data:00D62678 dword_D62678    dd 5C737574h            ; DATA XREF: sub_B76D60+D1↑r
+
+.data:00D6267C                 align 10h
+
+.data:00D62680 dword_D62680    dd 7361625Ch            ; DATA XREF: sub_B76D60+9E↑r
+
+.data:00D62684 dword_D62684    dd 5C5C6369h            ; DATA XREF: sub_B76D60+A3↑r
+
+.data:00D62688 dword_D62688    dd 6F666E69h            ; DATA XREF: sub_B76D60+A9↑r
+
+.data:00D6268C byte_D6268C     db 5Ch                  ; DATA XREF: sub_B76D60+B3↑r
+
+.data:00D6268D                 align 10h
+
+.data:00D62690 ; char aFinal[]
+
+.data:00D62690 aFinal          db '\final\',0          ; DATA XREF: sub_B77140+6↑o
+
+.data:00D62698 ; char aUiMinimapDds[]
+
+.data:00D62698 aUiMinimapDds   db 'ui_minimap.dds',0   ; DATA XREF: sub_BA1EE0+43↑o
+
+.data:00D626A7                 align 10h
+
+.data:00D626B0 ; char *off_D626B0
+
+.data:00D626B0 off_D626B0      dd offset aNoError      ; DATA XREF: _strerror:loc_BA2CBD↑r
+
+.data:00D626B0                                         ; "No error"
+
+.data:00D626B4                 dd offset aOperationNotPe ; "Operation not permitted"
+
+.data:00D626B8                 dd offset aNoSuchFileOrDi ; "No such file or directory"
+
+
+
+
+signed int __cdecl sub_B736C0(int a1)
+
+{
+
+  int v1; // eax
+
+  struct hostent *v2; // eax
+
+  SOCKET v4; // eax
+
+  struct sockaddr name; // [esp+Ch] [ebp-90h]
+
+  char cp; // [esp+1Ch] [ebp-80h]
+
+
+  v1 = sub_B737F0((char *)(a1 + 12), 0x14u);
+
+  if ( dword_DD6EF4 )
+
+    strcpy(&cp, (const char *)dword_DD6EF4);
+
+  else
+
+    sprintf(&cp, aSMsDGamespyCom, a1 + 12, v1);
+
+  name.sa_family = 2;
+
+  *(_WORD *)name.sa_data = htons(0x70EEu);
+
+  *(_DWORD *)&name.sa_data[2] = inet_addr(&cp);
+
+  if ( *(_DWORD *)&name.sa_data[2] == -1 )
+
+  {
+
+    v2 = gethostbyname(&cp);
+
+    if ( !v2 )
+
+      return 2;
+
+    *(_DWORD *)&name.sa_data[2] = **(_DWORD **)v2->h_addr_list;
+
+  }
+
+  if ( *(_DWORD *)(a1 + 1184) == -1 )
+
+  {
+
+    v4 = socket(2, 1, 6);
+
+    *(_DWORD *)(a1 + 1184) = v4;
+
+    if ( v4 == -1 )
+
+      return 1;
+
+  }
+
+  if ( !connect(*(_DWORD *)(a1 + 1184), &name, 16) )
+
+    return 0;
+
+  closesocket(*(_DWORD *)(a1 + 1184));
+
+  *(_DWORD *)(a1 + 1184) = -1;
+
+  return 3;
+
+}
+
+
+int __cdecl sub_B737F0(char *a1, unsigned int a2)
+
+{
+
+  char *v2; // edi
+
+  unsigned int v3; // esi
+
+  char i; // al
+
+
+  v2 = a1;
+
+  v3 = 0;
+
+  for ( i = *a1; *v2; i = *v2 )
+
+  {
+
+    ++v2;
+
+    v3 = tolower(i) - 1664117991 * v3;
+
+  }
+
+  return v3 % a2;
+
+}
+
+
+signed int __cdecl sub_B74310(int a1, _BYTE *a2, int a3)
+
+{
+
+  int v3; // edi
+
+  signed int result; // eax
+
+  int v5; // ebp
+
+  int v6; // ebx
+
+  struct std::ios_base *v7; // ebx
+
+  int v8; // edi
+
+  int v9; // [esp+10h] [ebp-4h]
+
+
+  v3 = a3;
+
+  if ( a3 < 1 )
+
+    return 0;
+
+  v5 = (int)a2;
+
+  LOBYTE(a3) = *a2;
+
+  v6 = sub_B74410(a3);
+
+  if ( v3 < v6 )
+
+    return 0;
+
+  if ( !(a3 & 0x40) || (result = sub_B74490(a1, v6 + v5, v3 - v6)) != 0 )
+
+  {
+
+    if ( (a3 & 0x80u) == 0 || (result = sub_B74440(v5 + v6, v3 - v6)) != 0 )
+
+    {
+
+      if ( *(_DWORD *)(v5 + 1) == unk_D62624 )
+
+      {
+
+        result = -1;
+
+      }
+
+      else
+
+      {
+
+        sub_B74520(a1, v5, v3, &v9, &a2);
+
+        v7 = (struct std::ios_base *)sub_B62720(a1, v9, (__int16)a2);
+
+        if ( sub_B62890(v7) )
+
+        {
+
+          result = -2;
+
+        }
+
+        else
+
+        {
+
+          v8 = sub_B74570(a1, v7, v5, v3, 1);
+
+          sub_B74DA0(a1, v7);
+
+          result = v8;
+
+        }
+
+      }
+
+    }
+
+  }
+
+  return result;
+
+}
+
+
+
+signed int __cdecl sub_B74410(char a1)
+
+{
+
+  signed int result; // eax
+
+
+  result = 5;
+
+  if ( a1 & 2 )
+
+    result = 9;
+
+  if ( a1 & 8 )
+
+    result += 4;
+
+  if ( a1 & 0x10 )
+
+    result += 2;
+
+  if ( a1 & 0x20 )
+
+    result += 2;
+
+  return result;
+
+}
+
+
+signed int __cdecl sub_B74490(int a1, unsigned __int8 *a2, signed int a3)
+
+{
+
+  int v3; // ebp
+
+  int v4; // ebx
+
+  signed int v5; // esi
+
+  unsigned __int8 *v6; // edi
+
+  int v7; // eax
+
+  int v8; // eax
+
+  int v9; // eax
+
+  int v10; // eax
+
+  int v12; // [esp+14h] [ebp+4h]
+
+
+  v3 = a1;
+
+  v4 = 0;
+
+  v12 = sub_B751D0(*(_DWORD *)(a1 + 8));
+
+  if ( v12 <= 0 )
+
+    return 1;
+
+  v5 = a3;
+
+  v6 = a2;
+
+  while ( 1 )
+
+  {
+
+    v7 = *(_DWORD *)(sub_B751E0(*(_DWORD *)(v3 + 8), v4) + 4);
+
+    if ( v7 )
+
+    {
+
+      v8 = v7 - 1;
+
+      if ( v8 )
+
+      {
+
+        if ( v8 != 1 )
+
+          return 0;
+
+        v6 += 2;
+
+        v5 -= 2;
+
+      }
+
+      else
+
+      {
+
+        ++v6;
+
+        --v5;
+
+      }
+
+    }
+
+    else
+
+    {
+
+      if ( v5 < 1 )
+
+        return 0;
+
+      v9 = *v6++;
+
+      --v5;
+
+      if ( v9 == 255 )
+
+      {
+
+        v10 = sub_B73350(v6, v5);
+
+        if ( v10 == -1 )
+
+          return 0;
+
+        v6 += v10;
+
+        v5 -= v10;
+
+      }
+
+    }
+
+    if ( v5 < 0 )
+
+      break;
+
+    if ( ++v4 >= v12 )
+
+      return 1;
+
+  }
+
+  return 0;
+
+}
+
+
+int __cdecl sub_B751D0(int a1)
+
+{
+
+  return *(_DWORD *)a1;
+
+}
+
+
+int __cdecl sub_B751E0(int a1, int a2)
+
+{
+
+  return *(_DWORD *)(a1 + 20) + a2 * *(_DWORD *)(a1 + 8);
+
+}
+
+
+int __cdecl sub_B73350(int a1, int a2)
+
+{
+
+  int v2; // eax
+
+
+  v2 = 0;
+
+  if ( a2 <= 0 )
+
+    return -1;
+
+  while ( *(_BYTE *)(v2 + a1) )
+
+  {
+
+    if ( ++v2 >= a2 )
+
+      return -1;
+
+  }
+
+  return v2 + 1;
+
+}
+
+
+BOOL __cdecl sub_B74440(_BYTE *a1, int a2)
+
+{
+
+  int v2; // esi
+
+  _BYTE *v3; // edi
+
+  int v4; // eax
+
+  int v5; // esi
+
+  int v6; // edi
+
+  int v7; // eax
+
+  BOOL result; // eax
+
+
+  v2 = a2;
+
+  v3 = a1;
+
+  if ( a2 > 0 )
+
+  {
+
+    while ( *v3 )
+
+    {
+
+      v4 = sub_B73350((int)v3, v2);
+
+      if ( v4 < 0 )
+
+        goto LABEL_7;
+
+      v5 = v2 - v4;
+
+      v6 = (int)&v3[v4];
+
+      v7 = sub_B73350(v6, v5);
+
+      if ( v7 < 0 )
+
+        goto LABEL_7;
+
+      v2 = v5 - v7;
+
+      v3 = (_BYTE *)(v7 + v6);
+
+      if ( v2 <= 0 )
+
+        break;
+
+    }
+
+  }
+
+  if ( v2 )
+
+    result = *v3 == 0;
+
+  else
+
+LABEL_7:
+
+    result = 0;
+
+  return result;
+
+}
+
+
+int __cdecl sub_B73350(int a1, int a2)
+
+{
+
+  int v2; // eax
+
+
+  v2 = 0;
+
+  if ( a2 <= 0 )
+
+    return -1;
+
+  while ( *(_BYTE *)(v2 + a1) )
+
+  {
+
+    if ( ++v2 >= a2 )
+
+      return -1;
+
+  }
+
+  return v2 + 1;
+
+}
+
+
+void __cdecl sub_B74520(int a1, char *a2, signed int a3, _DWORD *a4, _WORD *a5)
+
+{
+
+  char v5; // cl
+
+
+  if ( a3 >= 5 )
+
+  {
+
+    v5 = *a2;
+
+    *a4 = *(_DWORD *)(a2 + 1);
+
+    if ( v5 & 0x10 )
+
+    {
+
+      if ( a3 - 5 >= 2 )
+
+        *a5 = *(_WORD *)(a2 + 5);
+
+    }
+
+    else
+
+    {
+
+      *a5 = *(_WORD *)(a1 + 1176);
+
+    }
+
+  }
+
+}
+
+
+_DWORD *__cdecl sub_B62720(int a1, int a2, __int16 a3)
+
+{
+
+  _DWORD *v3; // esi
+
+  _DWORD *result; // eax
+
+  int v5; // eax
+
+
+  v3 = malloc(0x24u);
+
+  if ( !v3 )
+
+    return 0;
+
+  v5 = sub_B73040(8, 8, 4, sub_B627C0, sub_B627E0, sub_B627A0);
+
+  v3[6] = v5;
+
+  if ( v5 )
+
+  {
+
+    *v3 = a2;
+
+    *((_BYTE *)v3 + 20) = 0;
+
+    *((_BYTE *)v3 + 21) = 0;
+
+    v3[8] = 0;
+
+    v3[7] = 0;
+
+    v3[4] = 0;
+
+    *((_WORD *)v3 + 2) = a3;
+
+    v3[2] = 0;
+
+    *((_WORD *)v3 + 6) = 0;
+
+    result = v3;
+
+  }
+
+  else
+
+  {
+
+    sub_B14B3C(v3);
+
+    result = 0;
+
+  }
+
+  return result;
+
+}
+
+
+_DWORD *__cdecl sub_B73040(int a1, int a2, int a3, int a4, int a5, int a6)
+
+{
+
+  _DWORD *v6; // edi
+
+  int v7; // esi
+
+
+  v6 = malloc(0x14u);
+
+  v7 = 0;
+
+  for ( *v6 = malloc(4 * a2); v7 < a2; ++v7 )
+
+    *(_DWORD *)(*v6 + 4 * v7) = sub_B750B0(a1, a3, a6);
+
+  v6[3] = a4;
+
+  v6[1] = a2;
+
+  v6[2] = a6;
+
+  v6[4] = a5;
+
+  return v6;
+
+}
+
+
+_DWORD *__cdecl sub_B750B0(int a1, signed int a2, int a3)
+
+{
+
+  _DWORD *v3; // esi
+
+  signed int v4; // eax
+
+
+  v3 = malloc(0x18u);
+
+  v4 = a2;
+
+  if ( !a2 )
+
+    v4 = 8;
+
+  *v3 = 0;
+
+  v3[1] = v4;
+
+  v3[2] = a1;
+
+  v3[3] = v4;
+
+  v3[4] = a3;
+
+  if ( v4 )
+
+    v3[5] = malloc(v4 * a1);
+
+  else
+
+    v3[5] = 0;
+
+  return v3;
+
+}
+
+
+int __cdecl sub_B627C0(_DWORD *a1, int a2)
+
+{
+
+  return sub_B626D0(*a1, a2);
+
+}
+
+
+int __cdecl sub_B626D0(char *a1, unsigned int a2)
+
+{
+
+  char *v2; // edi
+
+  unsigned int v3; // esi
+
+  char i; // al
+
+
+  v2 = a1;
+
+  v3 = 0;
+
+  for ( i = *a1; *v2; i = *v2 )
+
+  {
+
+    ++v2;
+
+    v3 = tolower(i) - 1664117991 * v3;
+
+  }
+
+  return v3 % a2;
+
+}
+
+
+int __cdecl sub_B627E0(const char **a1, const char **a2)
+
+{
+
+  return _strcmpi(*a1, *a2);
+
+}
+
+
+int __cdecl sub_B627A0(_DWORD *a1)
+
+{
+
+  sub_B75060(0, *a1);
+
+  return sub_B75060(0, a1[1]);
+
+}
+
+
+int __cdecl sub_B75060(int a1, int a2)
+
+{
+
+  int v2; // eax
+
+  int result; // eax
+
+  int v4; // ecx
+
+  int v5; // eax
+
+  int v6; // [esp+4h] [ebp-8h]
+
+
+  v6 = a2;
+
+  v2 = sub_B61E70(a1);
+
+  result = sub_B731D0(v2, (int)&v6);
+
+  if ( result )
+
+  {
+
+    v4 = *(_DWORD *)(result + 4) - 1;
+
+    *(_DWORD *)(result + 4) = v4;
+
+    if ( !v4 )
+
+    {
+
+      v5 = sub_B61E70(a1);
+
+      result = sub_B73180(v5, &v6);
+
+    }
+
+  }
+
+  return result;
+
+}
+
+
+int sub_B61E70()
+
+{
+
+  int v0; // esi
+
+
+  v0 = *(_DWORD *)(__readfsdword(0x2Cu) + 4 * TlsIndex);
+
+  if ( !*(_DWORD *)(v0 + 4) )
+
+    *(_DWORD *)(v0 + 4) = sub_B73040(8, 500, 4, (int)sub_B61EC0, (int)sub_B61EE0, (int)sub_B61F00);
+
+  return *(_DWORD *)(v0 + 4);
+
+}
+
+
+_DWORD *__cdecl sub_B73040(int a1, int a2, int a3, int a4, int a5, int a6)
+
+{
+
+  _DWORD *v6; // edi
+
+  int v7; // esi
+
+
+  v6 = malloc(0x14u);
+
+  v7 = 0;
+
+  for ( *v6 = malloc(4 * a2); v7 < a2; ++v7 )
+
+    *(_DWORD *)(*v6 + 4 * v7) = sub_B750B0(a1, a3, a6);
+
+  v6[3] = a4;
+
+  v6[1] = a2;
+
+  v6[2] = a6;
+
+  v6[4] = a5;
+
+  return v6;
+
+}
+
+
+_DWORD *__cdecl sub_B750B0(int a1, signed int a2, int a3)
+
+{
+
+  _DWORD *v3; // esi
+
+  signed int v4; // eax
+
+
+  v3 = malloc(0x18u);
+
+  v4 = a2;
+
+  if ( !a2 )
+
+    v4 = 8;
+
+  *v3 = 0;
+
+  v3[1] = v4;
+
+  v3[2] = a1;
+
+  v3[3] = v4;
+
+  v3[4] = a3;
+
+  if ( v4 )
+
+    v3[5] = malloc(v4 * a1);
+
+  else
+
+    v3[5] = 0;
+
+  return v3;
+
+}
+
+
+int __cdecl sub_B61EC0(char **a1, unsigned int a2)
+
+{
+
+  return sub_B626D0(*a1, a2);
+
+}
+
+
+int __cdecl sub_B626D0(char *a1, unsigned int a2)
+
+{
+
+  char *v2; // edi
+
+  unsigned int v3; // esi
+
+  char i; // al
+
+
+  v2 = a1;
+
+  v3 = 0;
+
+  for ( i = *a1; *v2; i = *v2 )
+
+  {
+
+    ++v2;
+
+    v3 = tolower(i) - 1664117991 * v3;
+
+  }
+
+  return v3 % a2;
+
+}
+
+
+int __cdecl sub_B61EE0(const char **a1, const char **a2)
+
+{
+
+  return _strcmpi(*a1, *a2);
+
+}
+
+
+void __cdecl sub_B61F00(LPVOID *a1)
+
+{
+
+  sub_B14B3C(*a1);
+
+}
+
+
+int __cdecl sub_B74570(int a1, struct std::ios_base *a2, int a3, int a4, int a5)
+
+{
+
+  int v5; // ebp
+
+  struct std::ios_base *v6; // ebx
+
+  u_short *v7; // esi
+
+  int v8; // ebp
+
+  int v9; // ecx
+
+  __int16 v10; // ax
+
+  int v11; // eax
+
+  int v12; // eax
+
+  _DWORD *v13; // edi
+
+  int v14; // eax
+
+  int v15; // eax
+
+  u_short v16; // ax
+
+  int v17; // eax
+
+  unsigned int v18; // ecx
+
+  char v19; // al
+
+  u_short *v20; // edx
+
+  unsigned int v21; // ecx
+
+  const char *v22; // esi
+
+  int v23; // ebp
+
+  unsigned int v24; // ecx
+
+  char v25; // al
+
+  int v27; // [esp+10h] [ebp-4h]
+
+  struct std::ios_base *v28; // [esp+1Ch] [ebp+8h]
+
+  int i; // [esp+20h] [ebp+Ch]
+
+  char v30; // [esp+24h] [ebp+10h]
+
+
+  v5 = a4;
+
+  v6 = a2;
+
+  v27 = a4;
+
+  v30 = *(_BYTE *)a3;
+
+  sub_B62800(a2, *(_BYTE *)a3);
+
+  v7 = (u_short *)(a3 + 5);
+
+  v8 = v5 - 5;
+
+  if ( v30 & 0x10 )
+
+  {
+
+    v7 = (u_short *)(a3 + 7);
+
+    v8 -= 2;
+
+  }
+
+  if ( v30 & 2 )
+
+  {
+
+    v9 = *(_DWORD *)v7;
+
+    v7 += 2;
+
+    v8 -= 4;
+
+  }
+
+  else
+
+  {
+
+    v9 = 0;
+
+  }
+
+  if ( v30 & 0x20 )
+
+  {
+
+    v10 = *v7;
+
+    ++v7;
+
+    v8 -= 2;
+
+  }
+
+  else
+
+  {
+
+    v10 = *(_WORD *)(a1 + 1176);
+
+  }
+
+  sub_B62830(a2, v9, v10);
+
+  if ( v30 & 8 )
+
+  {
+
+    v11 = *(_DWORD *)v7;
+
+    v7 += 2;
+
+    v8 -= 4;
+
+    std::spfun(a2, v11);
+
+  }
+
+  if ( v30 & 0x40 )
+
+  {
+
+    v28 = (struct std::ios_base *)sub_B751D0(*(_DWORD *)(a1 + 8));
+
+    for ( i = 0; i < (signed int)v28; ++i )
+
+    {
+
+      v12 = sub_B751E0(*(_DWORD *)(a1 + 8), i);
+
+      v13 = (_DWORD *)v12;
+
+      v14 = *(_DWORD *)(v12 + 4);
+
+      if ( v14 )
+
+      {
+
+        v15 = v14 - 1;
+
+        if ( v15 )
+
+        {
+
+          if ( v15 == 1 )
+
+          {
+
+            v16 = ntohs(*v7);
+
+            sub_B61FD0(v6, *v13, v16);
+
+            ++v7;
+
+            v8 -= 2;
+
+          }
+
+        }
+
+        else
+
+        {
+
+          sub_B61FD0(v6, *v13, *(unsigned __int8 *)v7);
+
+          v7 = (u_short *)((char *)v7 + 1);
+
+          --v8;
+
+        }
+
+      }
+
+      else if ( a5 && (v17 = *(unsigned __int8 *)v7, v7 = (u_short *)((char *)v7 + 1), --v8, v17 != 255) )
+
+      {
+
+        sub_B61F90(v6, *v13, *(_DWORD *)(a1 + 4 * v17 + 124));
+
+      }
+
+      else
+
+      {
+
+        sub_B61F90(v6, *v13, v7);
+
+        v18 = strlen((const char *)v7) + 1;
+
+        v7 = (u_short *)((char *)v7 + v18);
+
+        v8 -= v18;
+
+      }
+
+    }
+
+    v19 = sub_B62870(v6);
+
+    sub_B62860(v6, v19 | 1);
+
+  }
+
+  if ( v30 < 0 )
+
+  {
+
+    for ( ; *(_BYTE *)v7; v8 = v23 - v24 )
+
+    {
+
+      if ( v8 <= 0 )
+
+        break;
+
+      v20 = v7;
+
+      v21 = strlen((const char *)v7) + 1;
+
+      v22 = (char *)v7 + v21;
+
+      v23 = v8 - v21;
+
+      sub_B61F90(v6, v20, v22);
+
+      v24 = strlen(v22) + 1;
+
+      v7 = (u_short *)&v22[v24];
+
+    }
+
+    --v8;
+
+    v25 = sub_B62870(v6);
+
+    sub_B62860(v6, v25 | 2);
+
+  }
+
+  return v27 - v8;
+
+}
+
+
+int __cdecl sub_B74DA0(int a1, int a2)
+
+{
+
+  sub_B75200(*(_DWORD **)(a1 + 4), (int)&a2);
+
+  return (*(int (__cdecl **)(int, _DWORD, int, _DWORD))(a1 + 1152))(a1, 0, a2, *(_DWORD *)(a1 + 1156));
+
+}
+
+
+
+
+@@@NFO',0 
+
+void __cdecl sub_B756A0(int a1, char *a2, char *a3, int a4, int a5)
+
+{
+
+  int v5; // eax
+
+  char *v6; // eax
+
+
+  if ( a2 && *a2 )
+
+  {
+
+    if ( sub_B75780(a3) )
+
+    {
+
+      if ( !_strnicmp(a3, aNfo, 6u) )
+
+      {
+
+        v5 = sub_B68B90(a5, a2);
+
+        if ( v5 )
+
+          sub_B75A40(a5, v5, a3);
+
+      }
+
+    }
+
+    else if ( a4 == 3 || a4 == 4 )
+
+    {
+
+      if ( sub_B757C0(a3) )
+
+      {
+
+        v6 = (char *)sub_B68B90(a5, a2);
+
+        if ( v6 )
+
+          sub_B75870(a5, v6, 0, 0);
+
+        sub_B65030(a5, a2, &byte_DD70F8, &byte_DD6EF8, a4 == 4);
+
+      }
+
+    }
+
+    else
+
+    {
+
+      sub_B64EE0(a5, a2, a3, a4);
+
+    }
+
+  }
+
+}
+
+
+BOOL __cdecl sub_B75780(int a1)
+
+{
+
+  return a1
+
+      && strlen((const char *)a1) >= 4
+
+      && *(_BYTE *)a1 == 64
+
+      && *(_BYTE *)(a1 + 1) == 64
+
+      && *(_BYTE *)(a1 + 2) == 64
+
+      && *(_BYTE *)(a1 + 3) != 32;
+
+}
+
+
+int __cdecl sub_B68B90(int a1, char *a2)
+
+{
+
+  int v3; // ST00_4
+
+  char v4; // [esp+4h] [ebp-ACh]
+
+  char v5; // [esp+43h] [ebp-6Dh]
+
+
+  if ( !*(_DWORD *)(a1 + 2740) )
+
+    return 0;
+
+  strncpy(&v4, a2, 0x40u);
+
+  v3 = *(_DWORD *)(a1 + 2740);
+
+  v5 = 0;
+
+  return sub_B731D0(v3, (int)&v4);
+
+}
+
+
+int __cdecl sub_B731D0(int a1, int a2)
+
+{
+
+  int v2; // eax
+
+  int v3; // edi
+
+  int v4; // eax
+
+  int result; // eax
+
+
+  v2 = (*(int (__cdecl **)(int, _DWORD))(a1 + 12))(a2, *(_DWORD *)(a1 + 4));
+
+  v3 = v2;
+
+  v4 = sub_B75400(*(int **)(*(_DWORD *)a1 + 4 * v2), a2, *(_DWORD *)(a1 + 16), 0, 0);
+
+  if ( v4 == -1 )
+
+    result = 0;
+
+  else
+
+    result = sub_B751E0(*(_DWORD *)(*(_DWORD *)a1 + 4 * v3), v4);
+
+  return result;
+
+}
+
+
+int __cdecl sub_B75400(int *a1, int a2, int a3, int a4, int a5)
+
+{
+
+  int v5; // eax
+
+  int v6; // ST0C_4
+
+  int v7; // ST08_4
+
+  int v8; // eax
+
+  int v9; // eax
+
+  int v10; // ST10_4
+
+  int v11; // ST0C_4
+
+  int v12; // eax
+
+  int result; // eax
+
+  int v14; // [esp+4h] [ebp-4h]
+
+
+  v14 = 1;
+
+  if ( !a1 )
+
+    goto LABEL_12;
+
+  v5 = *a1;
+
+  if ( !*a1 )
+
+    goto LABEL_12;
+
+  if ( a5 )
+
+  {
+
+    v6 = a1[2];
+
+    v7 = v5 - a4;
+
+    v8 = sub_B751E0((int)a1, a4);
+
+    v9 = sub_B75610(a2, v8, v7, v6, (int (__cdecl *)(int, int))a3, &v14);
+
+  }
+
+  else
+
+  {
+
+    v10 = a1[2];
+
+    v11 = v5 - a4;
+
+    v12 = sub_B751E0((int)a1, a4);
+
+    v9 = sub_B755C0(a2, v12, v11, v10, (int (__cdecl *)(int, int))a3);
+
+  }
+
+  if ( v9 && v14 )
+
+    result = (v9 - a1[5]) / a1[2];
+
+  else
+
+LABEL_12:
+
+    result = -1;
+
+  return result;
+
+}
+
+
+char __cdecl sub_B75A40(int a1, int a2, char *a3)
+
+{
+
+  char *v3; // eax
+
+  char v4; // cl
+
+  char *v5; // eax
+
+
+  v3 = (char *)strncmp(&a3[strlen(a3) - 2], asc_D617CC, 2u);
+
+  if ( v3 )
+
+  {
+
+    v3 = *(char **)(a2 + 72);
+
+    if ( v3 )
+
+    {
+
+      v3 = strstr(a3, aFlags_0);
+
+      if ( v3 )
+
+      {
+
+        v4 = v3[9];
+
+        v5 = v3 + 9;
+
+        if ( v4 )
+
+        {
+
+          while ( v4 != 92 )
+
+          {
+
+            ++v5;
+
+            if ( v4 == 114 )
+
+            {
+
+              v3 = *(char **)(a2 + 100);
+
+              LOBYTE(v3) = (unsigned __int8)v3 | 2;
+
+              *(_DWORD *)(a2 + 100) = v3;
+
+              return (char)v3;
+
+            }
+
+            v4 = *v5;
+
+            if ( !*v5 )
+
+              break;
+
+          }
+
+        }
+
+        v3 = *(char **)(a2 + 100);
+
+        LOBYTE(v3) = (unsigned __int8)v3 & 0xFD;
+
+        *(_DWORD *)(a2 + 100) = v3;
+
+      }
+
+    }
+
+  }
+
+  return (char)v3;
+
+}
+
+
+int __cdecl sub_B757C0(char *a1)
+
+{
+
+  int result; // eax
+
+  signed int v2; // eax
+
+  const char *v3; // ebp
+
+  unsigned int v4; // ecx
+
+  char v5; // al
+
+  char *v6; // edi
+
+  const char *v7; // esi
+
+
+  if ( !a1 )
+
+    return 0;
+
+  v2 = strcspn(a1, asc_D62634);
+
+  if ( v2 >= 8 )
+
+    return 0;
+
+  qmemcpy(&byte_DD70F8, a1, v2);
+
+  *(&byte_DD70F8 + v2) = 0;
+
+  if ( a1[v2] )
+
+  {
+
+    v3 = &a1[v2 + 1];
+
+    result = 0;
+
+    if ( strlen(v3) < 0x200 )
+
+    {
+
+      v4 = strlen(v3) + 1;
+
+      v5 = v4;
+
+      v4 >>= 2;
+
+      qmemcpy(byte_DD6EF8, v3, 4 * v4);
+
+      v7 = &v3[4 * v4];
+
+      v6 = &byte_DD6EF8[4 * v4];
+
+      LOBYTE(v4) = v5;
+
+      result = 1;
+
+      qmemcpy(v6, v7, v4 & 3);
+
+    }
+
+  }
+
+  else
+
+  {
+
+    byte_DD6EF8[0] = 0;
+
+    result = 1;
+
+  }
+
+  return result;
+
+}
+
+
+int __cdecl sub_B68B90(int a1, char *a2)
+
+{
+
+  int v3; // ST00_4
+
+  char v4; // [esp+4h] [ebp-ACh]
+
+  char v5; // [esp+43h] [ebp-6Dh]
+
+
+  if ( !*(_DWORD *)(a1 + 2740) )
+
+    return 0;
+
+  strncpy(&v4, a2, 0x40u);
+
+  v3 = *(_DWORD *)(a1 + 2740);
+
+  v5 = 0;
+
+  return sub_B731D0(v3, (int)&v4);
+
+}
+
+
+char __cdecl sub_B75870(int a1, char *a2, int a3, int a4)
+
+{
+
+  const char *v4; // eax
+
+  int v5; // ebp
+
+  char v6; // si
+
+  int v7; // eax
+
+  int v8; // edi
+
+  char *v9; // esi
+
+  _DWORD *v10; // eax
+
+  _DWORD *v11; // ecx
+
+  signed int v12; // edi
+
+  int v14; // [esp+10h] [ebp-4h]
+
+  int v15; // [esp+20h] [ebp+Ch]
+
+
+  if ( strncmp(&byte_DD70F8, aGml, 2u) )
+
+  {
+
+    v4 = (const char *)strncmp(&byte_DD70F8, aPng, 2u);
+
+    if ( v4 )
+
+      return (char)v4;
+
+    v5 = a1;
+
+    if ( a3 )
+
+    {
+
+      v4 = *(const char **)(a1 + 4 * a4 + 2780);
+
+      if ( !v4 )
+
+        return (char)v4;
+
+    }
+
+    LOBYTE(v4) = byte_DD6EF8[0];
+
+    if ( !byte_DD6EF8[0] )
+
+      return (char)v4;
+
+    v6 = sub_B6B290(byte_DD6EF8);
+
+    v7 = atoi(byte_DD6F03);
+
+    v8 = v7;
+
+    v14 = v7;
+
+    v4 = (const char *)sub_B68C80(a1, v6);
+
+    v9 = (char *)v4;
+
+    if ( !v4 )
+
+      return (char)v4;
+
+    v4 = (const char *)_strcmpi(a2, v4);
+
+    if ( !v4 )
+
+      return (char)v4;
+
+    if ( a3 )
+
+    {
+
+      v4 = *(const char **)&a2[4 * a4 + 64];
+
+      if ( !v4 )
+
+        return (char)v4;
+
+    }
+
+    else
+
+    {
+
+      v15 = 0;
+
+      v10 = v9 + 64;
+
+      v11 = (_DWORD *)(a1 + 912);
+
+      v12 = 3;
+
+      do
+
+      {
+
+        if ( v11[467] && *v11 && *(_DWORD *)((char *)v10 + a2 - v9) && *v10 )
+
+        {
+
+          v5 = a1;
+
+          v15 = 1;
+
+        }
+
+        ++v11;
+
+        ++v10;
+
+        --v12;
+
+      }
+
+      while ( v12 );
+
+      LOBYTE(v4) = v15;
+
+      if ( !v15 )
+
+        return (char)v4;
+
+      v8 = v14;
+
+    }
+
+    sub_B68600(v5, a2, v9, v8);
+
+    LOBYTE(v4) = sub_B659B0(v5, a2, v9, v8);
+
+    return (char)v4;
+
+  }
+
+  v4 = *(const char **)(a1 + 920);
+
+  if ( v4 )
+
+  {
+
+    LOBYTE(v4) = (_BYTE)a2;
+
+    if ( a3 )
+
+    {
+
+      if ( a4 != 2 )
+
+        return (char)v4;
+
+    }
+
+    else if ( !*((_DWORD *)a2 + 18) )
+
+    {
+
+      return (char)v4;
+
+    }
+
+    if ( !*(_DWORD *)(a1 + 2880) )
+
+    {
+
+      v4 = (const char *)sub_B68F20(a2);
+
+      if ( v4 )
+
+      {
+
+        *(_DWORD *)(a1 + 2884) = 1;
+
+        sub_B69350(a1);
+
+        sub_B651C0(a1, *(_DWORD *)(a1 + 2896), byte_DD6EF8);
+
+        v4 = (const char *)sub_B5EA30(a1);
+
+        if ( v4 )
+
+          LOBYTE(v4) = sub_B695F0((_DWORD *)a1, 5);
+
+      }
+
+    }
+
+  }
+
+  return (char)v4;
+
+}
+
+
+
+int __cdecl sub_B65030(int a1, int a2, int a3, int a4, int a5)
+
+{
+
+  int result; // eax
+
+  int v6; // ecx
+
+  int v7; // [esp+0h] [ebp-10h]
+
+  int v8; // [esp+4h] [ebp-Ch]
+
+  int v9; // [esp+8h] [ebp-8h]
+
+  int v10; // [esp+Ch] [ebp-4h]
+
+
+  result = a1;
+
+  v6 = *(_DWORD *)(a1 + 6052);
+
+  if ( v6 )
+
+  {
+
+    v7 = a2;
+
+    v8 = a3;
+
+    v9 = a4;
+
+    v10 = a5;
+
+    result = sub_B666E0(a1, 1, v6, *(_DWORD *)(a1 + 6136), 14, (int)&v7, 0x10u, -1);
+
+  }
+
+  return result;
+
+}
+
+
+int __cdecl sub_B666E0(int a1, int a2, int a3, int a4, int a5, int a6, size_t a7, int a8)
+
+{
+
+  int result; // eax
+
+  void *v9; // esi
+
+  _DWORD *v10; // ST00_4
+
+  int v11; // [esp+Ch] [ebp-1Ch]
+
+  int v12; // [esp+10h] [ebp-18h]
+
+  int v13; // [esp+14h] [ebp-14h]
+
+  int v14; // [esp+18h] [ebp-10h]
+
+  void *v15; // [esp+1Ch] [ebp-Ch]
+
+  int v16; // [esp+20h] [ebp-8h]
+
+  int v17; // [esp+24h] [ebp-4h]
+
+
+  if ( !a3 )
+
+    return -1;
+
+  v9 = malloc(a7);
+
+  if ( !v9 )
+
+    return -1;
+
+  memset(v9, 0, a7);
+
+  if ( ((int (__cdecl *)(void *, int))off_C395D4[4 * a5])(v9, a6) )
+
+  {
+
+    v15 = v9;
+
+    v12 = a2;
+
+    v14 = a4;
+
+    v10 = *(_DWORD **)(a1 + 6140);
+
+    v11 = a5;
+
+    v13 = a3;
+
+    v16 = a8;
+
+    v17 = 0;
+
+    sub_B75200(v10, (int)&v11);
+
+    ++*(_DWORD *)(a1 + 6144);
+
+    result = v16;
+
+  }
+
+  else
+
+  {
+
+    sub_B14B3C(v9);
+
+    result = -1;
+
+  }
+
+  return result;
+
+}
+
+
+\$flags$\',0
+
+char __cdecl sub_B75A40(int a1, int a2, char *a3)
+
+{
+
+  char *v3; // eax
+
+  char v4; // cl
+
+  char *v5; // eax
+
+
+  v3 = (char *)strncmp(&a3[strlen(a3) - 2], asc_D617CC, 2u);
+
+  if ( v3 )
+
+  {
+
+    v3 = *(char **)(a2 + 72);
+
+    if ( v3 )
+
+    {
+
+      v3 = strstr(a3, aFlags_0);
+
+      if ( v3 )
+
+      {
+
+        v4 = v3[9];
+
+        v5 = v3 + 9;
+
+        if ( v4 )
+
+        {
+
+          while ( v4 != 92 )
+
+          {
+
+            ++v5;
+
+            if ( v4 == 114 )
+
+            {
+
+              v3 = *(char **)(a2 + 100);
+
+              LOBYTE(v3) = (unsigned __int8)v3 | 2;
+
+              *(_DWORD *)(a2 + 100) = v3;
+
+              return (char)v3;
+
+            }
+
+            v4 = *v5;
+
+            if ( !*v5 )
+
+              break;
+
+          }
+
+        }
+
+        v3 = *(char **)(a2 + 100);
+
+        LOBYTE(v3) = (unsigned __int8)v3 & 0xFD;
+
+        *(_DWORD *)(a2 + 100) = v3;
+
+      }
+
+    }
+
+  }
+
+  return (char)v3;
+
+}
+
+
+
+@@@NFO \$flags$\rX\',0
+
+char *__cdecl sub_B75CD0(int a1, char *a2, char *a3, int a4, int a5)
+
+{
+
+  _DWORD **v5; // esi
+
+  char *result; // eax
+
+  char *v7; // edi
+
+
+  v5 = (_DWORD **)a5;
+
+  result = (char *)sub_B69300(a5, a2, (int)&a2);
+
+  if ( result )
+
+  {
+
+    v7 = a3;
+
+    result = (char *)sub_B688B0((int)v5, a3, (int)a2, a4);
+
+    if ( result )
+
+    {
+
+      if ( !*((_DWORD *)result + 22) && sub_B5FE90(*v5, (int)v7, (int)&a5, 0) && sub_B6B120(a5, (int *)&a3, &a4) )
+
+        sub_B68CC0((int)v5, v7, (int)a3, a4);
+
+      sub_B63FE0((int)v5, (int)a2, (int)v7);
+
+      sub_B65280((int)v5, (int)a2, (int)v7);
+
+      result = a2;
+
+      if ( a2 == (char *)2 )
+
+      {
+
+        if ( !v5[725] || (sub_B5DA80(v5, (int)v7, aNfoFlagsRx, 0), result = a2, a2 == (char *)2) )
+
+        {
+
+          result = (char *)sub_B5EA30((int)v5);
+
+          if ( result )
+
+          {
+
+            if ( v5[1582] == (_DWORD *)2 )
+
+              result = (char *)sub_B695F0(v5, 3);
+
+            if ( v5[1582] == (_DWORD *)3 )
+
+            {
+
+              result = (char *)v5[722];
+
+              if ( (signed int)v5[688] >= (signed int)result )
+
+                result = (char *)sub_B695F0(v5, 4);
+
+            }
+
+          }
+
+        }
+
+      }
+
+    }
+
+  }
+
+  return result;
+
+}
+
+
+int __cdecl sub_B69300(int a1, char *a2, int a3)
+
+{
+
+  signed int v3; // esi
+
+  const char *v4; // edi
+
+  int result; // eax
+
+
+  v3 = 0;
+
+  v4 = (const char *)(a1 + 128);
+
+  while ( _strcmpi(a2, v4) )
+
+  {
+
+    ++v3;
+
+    v4 += 257;
+
+    if ( v3 >= 3 )
+
+      return 0;
+
+  }
+
+  result = 1;
+
+  *(_DWORD *)a3 = v3;
+
+  return result;
+
+}
+
+
+int __cdecl sub_B688B0(int a1, char *a2, int a3, char a4)
+
+{
+
+  int v5; // esi
+
+  int v6; // eax
+
+
+  if ( !*(_DWORD *)(a1 + 4 * a3 + 900) && !*(_DWORD *)(a1 + 4 * a3 + 912) )
+
+    return 0;
+
+  v5 = sub_B68B90(a1, a2);
+
+  if ( !v5 )
+
+    v5 = sub_B68950(a1, a2, 1);
+
+  *(_DWORD *)(v5 + 4 * a3 + 64) = 1;
+
+  ++*(_DWORD *)(a1 + 4 * a3 + 2744);
+
+  *(_DWORD *)(v5 + 4 * a3 + 92) = 0;
+
+  if ( a4 & 2 )
+
+    *(_DWORD *)(v5 + 4 * a3 + 92) = 32;
+
+  if ( a4 & 1 )
+
+  {
+
+    v6 = *(_DWORD *)(v5 + 4 * a3 + 92);
+
+    LOBYTE(v6) = v6 | 0x40;
+
+    *(_DWORD *)(v5 + 4 * a3 + 92) = v6;
+
+  }
+
+  sub_B68430(a1, v5, a3);
+
+  return v5;
+
+}
+
+
+int __cdecl sub_B68B90(int a1, char *a2)
+
+{
+
+  int v3; // ST00_4
+
+  char v4; // [esp+4h] [ebp-ACh]
+
+  char v5; // [esp+43h] [ebp-6Dh]
+
+
+  if ( !*(_DWORD *)(a1 + 2740) )
+
+    return 0;
+
+  strncpy(&v4, a2, 0x40u);
+
+  v3 = *(_DWORD *)(a1 + 2740);
+
+  v5 = 0;
+
+  return sub_B731D0(v3, (int)&v4);
+
+}
+
+
+int __cdecl sub_B731D0(int a1, int a2)
+
+{
+
+  int v2; // eax
+
+  int v3; // edi
+
+  int v4; // eax
+
+  int result; // eax
+
+
+  v2 = (*(int (__cdecl **)(int, _DWORD))(a1 + 12))(a2, *(_DWORD *)(a1 + 4));
+
+  v3 = v2;
+
+  v4 = sub_B75400(*(int **)(*(_DWORD *)a1 + 4 * v2), a2, *(_DWORD *)(a1 + 16), 0, 0);
+
+  if ( v4 == -1 )
+
+    result = 0;
+
+  else
+
+    result = sub_B751E0(*(_DWORD *)(*(_DWORD *)a1 + 4 * v3), v4);
+
+  return result;
+
+}
+
+int __cdecl sub_B75400(int *a1, int a2, int a3, int a4, int a5)
+
+{
+
+  int v5; // eax
+
+  int v6; // ST0C_4
+
+  int v7; // ST08_4
+
+  int v8; // eax
+
+  int v9; // eax
+
+  int v10; // ST10_4
+
+  int v11; // ST0C_4
+
+  int v12; // eax
+
+  int result; // eax
+
+  int v14; // [esp+4h] [ebp-4h]
+
+
+  v14 = 1;
+
+  if ( !a1 )
+
+    goto LABEL_12;
+
+  v5 = *a1;
+
+  if ( !*a1 )
+
+    goto LABEL_12;
+
+  if ( a5 )
+
+  {
+
+    v6 = a1[2];
+
+    v7 = v5 - a4;
+
+    v8 = sub_B751E0((int)a1, a4);
+
+    v9 = sub_B75610(a2, v8, v7, v6, (int (__cdecl *)(int, int))a3, &v14);
+
+  }
+
+  else
+
+  {
+
+    v10 = a1[2];
+
+    v11 = v5 - a4;
+
+    v12 = sub_B751E0((int)a1, a4);
+
+    v9 = sub_B755C0(a2, v12, v11, v10, (int (__cdecl *)(int, int))a3);
+
+  }
+
+  if ( v9 && v14 )
+
+    result = (v9 - a1[5]) / a1[2];
+
+  else
+
+LABEL_12:
+
+    result = -1;
+
+  return result;
+
+}
+
+
+
+int __cdecl sub_B68950(int a1, char *a2, int a3)
+
+{
+
+  int v3; // eax
+
+  signed int v4; // ecx
+
+  char *v5; // eax
+
+  int result; // eax
+
+  char v7; // [esp+Ch] [ebp-ACh]
+
+  char v8; // [esp+4Bh] [ebp-6Dh]
+
+  BOOL v9; // [esp+58h] [ebp-60h]
+
+  int v10; // [esp+5Ch] [ebp-5Ch]
+
+  int v11; // [esp+60h] [ebp-58h]
+
+  int v12; // [esp+64h] [ebp-54h]
+
+  char v13; // [esp+68h] [ebp-50h]
+
+
+  memset(&v7, 0, 0xACu);
+
+  strncpy(&v7, a2, 0x40u);
+
+  v8 = 0;
+
+  if ( !a3 )
+
+    goto LABEL_8;
+
+  v3 = _strcmpi(a2, (const char *)(a1 + 4));
+
+  v4 = 3;
+
+  v9 = v3 == 0;
+
+  v5 = &v13;
+
+  do
+
+  {
+
+    *((_DWORD *)v5 - 7) = 0;
+
+    *(_DWORD *)v5 = 0;
+
+    v5 += 4;
+
+    --v4;
+
+  }
+
+  while ( v4 );
+
+  v10 = 0;
+
+  v11 = 0;
+
+  v12 = 0;
+
+  result = sub_B683C0(a1, &v7);
+
+  if ( result )
+
+  {
+
+LABEL_8:
+
+    sub_B73120(*(_DWORD *)(a1 + 2740), (int)&v7);
+
+    result = sub_B68B90(a1, a2);
+
+  }
+
+  return result;
+
+}
+
+
+signed int __cdecl sub_B683C0(int a1, _DWORD *a2)
+
+{
+
+  if ( *(_DWORD *)(a1 + 2760) )
+
+  {
+
+    a2[26] = 0;
+
+    a2[27] = 0;
+
+    a2[28] = 0;
+
+    a2[29] = 0;
+
+    a2[30] = 0;
+
+    a2[31] = 0;
+
+    a2[32] = 0;
+
+    a2[33] = 0;
+
+    a2[34] = 0;
+
+    a2[35] = 0;
+
+    a2[36] = 0;
+
+    a2[37] = 0;
+
+    a2[38] = 0;
+
+    a2[39] = 0;
+
+    a2[40] = 0;
+
+    a2[41] = 0;
+
+    a2[42] = 0;
+
+  }
+
+  return 1;
+
+}
+
+
+_DWORD *__cdecl sub_B73120(int a1, int a2)
+
+{
+
+  int v2; // eax
+
+  int v3; // ebx
+
+  int v4; // eax
+
+  _DWORD *result; // eax
+
+
+  v2 = (*(int (__cdecl **)(int, _DWORD))(a1 + 12))(a2, *(_DWORD *)(a1 + 4));
+
+  v3 = v2;
+
+  v4 = sub_B75400(*(int **)(*(_DWORD *)a1 + 4 * v2), a2, *(_DWORD *)(a1 + 16), 0, 0);
+
+  if ( v4 == -1 )
+
+    result = sub_B75200(*(_DWORD **)(*(_DWORD *)a1 + 4 * v3), a2);
+
+  else
+
+    result = sub_B753B0(*(_DWORD *)(*(_DWORD *)a1 + 4 * v3), (const void *)a2, v4);
+
+  return result;
+
+}
+
+
+int __cdecl sub_B75400(int *a1, int a2, int a3, int a4, int a5)
+
+{
+
+  int v5; // eax
+
+  int v6; // ST0C_4
+
+  int v7; // ST08_4
+
+  int v8; // eax
+
+  int v9; // eax
+
+  int v10; // ST10_4
+
+  int v11; // ST0C_4
+
+  int v12; // eax
+
+  int result; // eax
+
+  int v14; // [esp+4h] [ebp-4h]
+
+
+  v14 = 1;
+
+  if ( !a1 )
+
+    goto LABEL_12;
+
+  v5 = *a1;
+
+  if ( !*a1 )
+
+    goto LABEL_12;
+
+  if ( a5 )
+
+  {
+
+    v6 = a1[2];
+
+    v7 = v5 - a4;
+
+    v8 = sub_B751E0((int)a1, a4);
+
+    v9 = sub_B75610(a2, v8, v7, v6, (int (__cdecl *)(int, int))a3, &v14);
+
+  }
+
+  else
+
+  {
+
+    v10 = a1[2];
+
+    v11 = v5 - a4;
+
+    v12 = sub_B751E0((int)a1, a4);
+
+    v9 = sub_B755C0(a2, v12, v11, v10, (int (__cdecl *)(int, int))a3);
+
+  }
+
+  if ( v9 && v14 )
+
+    result = (v9 - a1[5]) / a1[2];
+
+  else
+
+LABEL_12:
+
+    result = -1;
+
+  return result;
+
+}
+
+
+_DWORD *__cdecl sub_B75200(_DWORD *a1, int a2)
+
+{
+
+  _DWORD *result; // eax
+
+
+  result = a1;
+
+  if ( a1 )
+
+    result = sub_B75220(a1, a2, *a1);
+
+  return result;
+
+}
+
+
+int __cdecl sub_B68430(int a1, _DWORD *a2, int a3)
+
+{
+
+  int result; // eax
+
+
+  result = a1;
+
+  if ( *(_DWORD *)(a1 + 2760) )
+
+  {
+
+    if ( *(_DWORD *)(a1 + 4 * a3 + 2768) )
+
+      a2[40] = 1;
+
+    if ( *(_DWORD *)(a1 + 4 * a3 + 2780) )
+
+      a2[41] = 1;
+
+    if ( a3 == 2 )
+
+      a2[42] = 1;
+
+  }
+
+  return result;
+
+}
+
+
+_DWORD *__cdecl sub_B5FE90(_DWORD *a1, int a2, int a3, int a4)
+
+{
+
+  _DWORD *result; // eax
+
+
+  result = a1;
+
+  if ( a1 )
+
+  {
+
+    if ( *a1 )
+
+      result = (_DWORD *)sub_B6EB80((int)a1, (const char *)a2, (_DWORD *)a3, (_DWORD *)a4);
+
+    else
+
+      result = 0;
+
+  }
+
+  return result;
+
+}
+
+
+signed int __cdecl sub_B6EB80(int a1, const char *a2, _DWORD *a3, _DWORD *a4)
+
+{
+
+  int v5; // [esp+8h] [ebp-F0h]
+
+  char *v6; // [esp+Ch] [ebp-ECh]
+
+  int v7; // [esp+10h] [ebp-E8h]
+
+  int v8; // [esp+14h] [ebp-E4h]
+
+  char v9; // [esp+18h] [ebp-E0h]
+
+
+  v5 = 0;
+
+  strcpy(&v9, a2);
+
+  v6 = &v9;
+
+  sub_B73220(*(_DWORD **)(a1 + 1352), (int)sub_B6EC30, (int)&v5);
+
+  if ( !v5 )
+
+    return 0;
+
+  if ( a3 )
+
+    *a3 = v7;
+
+  if ( a4 )
+
+    *a4 = v8;
+
+  return 1;
+
+}
+
+
+int __cdecl sub_B73220(_DWORD *a1, int a2, int a3)
+
+{
+
+  int v3; // esi
+
+  int result; // eax
+
+
+  v3 = 0;
+
+  result = a1[1];
+
+  if ( result > 0 )
+
+  {
+
+    do
+
+    {
+
+      sub_B754A0(*(_DWORD *)(*a1 + 4 * v3), a2, a3);
+
+      result = a1[1];
+
+      ++v3;
+
+    }
+
+    while ( v3 < result );
+
+  }
+
+  return result;
+
+}
+
+
+void __cdecl sub_B754A0(int *a1, void (__cdecl *a2)(int, int), int a3)
+
+{
+
+  int i; // esi
+
+  int v4; // eax
+
+
+  for ( i = 0; i < *a1; ++i )
+
+  {
+
+    v4 = sub_B751E0((int)a1, i);
+
+    a2(v4, a3);
+
+  }
+
+}
+
+
+int __cdecl sub_B751E0(int a1, int a2)
+
+{
+
+  return *(_DWORD *)(a1 + 20) + a2 * *(_DWORD *)(a1 + 8);
+
+}
+
+
+int __cdecl sub_B6EC30(int a1, int a2)
+
+{
+
+  int result; // eax
+
+  int v3; // ecx
+
+
+  if ( !*(_DWORD *)a2 || (result = strcmp(*(const char **)(a2 + 12), word_D130A4)) == 0 )
+
+  {
+
+    result = sub_B731D0(*(_DWORD *)(a1 + 308), *(_DWORD *)(a2 + 4));
+
+    if ( result )
+
+    {
+
+      if ( *(_DWORD *)(result + 216) )
+
+      {
+
+        v3 = result + 128;
+
+        result += 152;
+
+        *(_DWORD *)a2 = 1;
+
+        *(_DWORD *)(a2 + 8) = v3;
+
+        *(_DWORD *)(a2 + 12) = result;
+
+      }
+
+    }
+
+  }
+
+  return result;
+
+}
+
+
+int __cdecl sub_B731D0(int a1, int a2)
+
+{
+
+  int v2; // eax
+
+  int v3; // edi
+
+  int v4; // eax
+
+  int result; // eax
+
+
+  v2 = (*(int (__cdecl **)(int, _DWORD))(a1 + 12))(a2, *(_DWORD *)(a1 + 4));
+
+  v3 = v2;
+
+  v4 = sub_B75400(*(int **)(*(_DWORD *)a1 + 4 * v2), a2, *(_DWORD *)(a1 + 16), 0, 0);
+
+  if ( v4 == -1 )
+
+    result = 0;
+
+  else
+
+    result = sub_B751E0(*(_DWORD *)(*(_DWORD *)a1 + 4 * v3), v4);
+
+  return result;
+
+}
+
+
+int __cdecl sub_B75400(int *a1, int a2, int a3, int a4, int a5)
+
+{
+
+  int v5; // eax
+
+  int v6; //
